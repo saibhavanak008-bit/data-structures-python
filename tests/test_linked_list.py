@@ -1,5 +1,5 @@
 import unittest
-from ds import singly_linked_list
+from ds.linked_list import singly_linked_list
 
 def make_list(items):
     l = singly_linked_list()
@@ -117,6 +117,23 @@ class TestReverse(unittest.TestCase):
         e = singly_linked_list()
         e.reverse()             ###must not crash on an empty list...
         self.assertEqual(list(e),[])
+
+class TestPopLeft(unittest.TestCase):
+    def test_pop_left_returns_head(self):
+        l = make_list([1, 2, 3])
+        self.assertEqual(l.pop_left(), 1)
+        self.assertEqual(list(l), [2, 3])
+
+    def test_pop_left_empty_raises(self):
+        with self.assertRaises(IndexError):
+            singly_linked_list().pop_left()
+
+    def test_pop_left_only_item_then_append(self):
+        l = make_list([1])
+        l.pop_left()
+        l.append(5)                              # tests that tail was reset
+        self.assertEqual(list(l), [5])
+
 
 if __name__ == "__main__":
     unittest.main()

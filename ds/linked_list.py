@@ -109,6 +109,18 @@ class singly_linked_list:
 
     def __len__(self):
         return self._size
+    
+    def pop_left(self):
+        if not self.head:
+            raise IndexError
+        else:
+            new_node = self.head.val
+            self.head = self.head.next
+            if not self.head:
+                self.tail = self.head
+            self._size -= 1
+            return new_node
+    
 l = singly_linked_list()      # or SinglyLinkedList() after renaming
 for x in [1, 2, 3]:
     l.append(x)
