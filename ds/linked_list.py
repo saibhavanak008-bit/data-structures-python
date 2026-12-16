@@ -126,3 +126,103 @@ for x in [1, 2, 3]:
     l.append(x)
 l.delete(1)
 print(list(l), len(l), l.head.val, l.tail.val)
+
+class DNode:
+    def __init__(self,val):
+        self.val = val 
+        self.prev = None
+        self.next = None
+
+class DoublyLinkedList:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self._size = 0
+
+    def append(self,val):
+        node = DNode(val)
+        if self.tail is None:
+            self.head = self.tail = node
+        else:
+            node.prev = self.tail
+            self.tail.next = node
+            self.tail = node
+        self._size += 1
+        return node
+
+    def prepend(self,val):
+        node = DNode(val)
+        if self.head is None:
+            self.head = self.tail = node
+        else:
+            node.next = self.head
+            self.head.prev = node
+            self.head = node
+        self._size += 1
+        return node
+
+    def remove_node(self,node):
+        if node.prev :
+            node.prev.next = node.next 
+        else:
+            self.head = node.next
+        if node.next:
+            node.next.prev = node.prev
+        else:
+            self.tail = node.prev
+        node.prev = node.next = None
+        self._size -= 1
+
+    def pop_left(self):
+        if self.head is None:
+            raise IndexError("pop from an empty list..")
+        val = self.head.val
+        self.remove_node(self.head)
+        return val
+
+    def pop(self):
+        if self.tail is None:
+            raise IndexError("pop from an empty list")
+        val = self.tail.val
+        self.remove_node(self.tail)
+        return val
+
+    def to_list_backward(self):
+        out = []
+        curr = self.tail
+        while curr:
+            out.append(curr.val)
+            curr = curr.prev
+        return out
+
+    def find(self, val):                    # O(n)
+        curr = self.head
+        index = 0
+        while curr:
+            if curr.val == val:
+                return index
+            curr = curr.next
+            index += 1
+        return -1
+
+    def delete(self, val):                  # O(n) to find, O(1) to remove
+        curr = self.head
+        while curr:
+            if curr.val == val:
+                self.remove_node(curr)
+                return True
+            curr = curr.next
+        return False
+
+    def __len__(self):
+        return self._size
+
+    def __iter__(self):
+        curr = self.head
+        while curr:
+            yield curr.val
+            curr = curr.next
+
+    def __str__(self):
+        return " <-> ".join(map(str, self))
+    
