@@ -10,9 +10,9 @@ Core data structures implemented from scratch, with unit tests.
 
 \- \[x] Singly Linked List
 
-\- \[x] Doubly Linked List
+\- \[ ] Doubly Linked List
 
-\- \[ ] Stack and Queue
+\- \[x] Stack and Queue
 
 \- \[ ] Binary Search Tree
 
