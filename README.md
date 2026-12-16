@@ -12,7 +12,7 @@ Core data structures implemented from scratch, with unit tests.
 
 \- \[ ] Doubly Linked List
 
-\- \[ ] Stack and Queue
+\- \[x] Stack and Queue
 
 \- \[ ] Binary Search Tree
 
