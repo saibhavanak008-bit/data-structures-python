@@ -18,7 +18,7 @@ Core data structures implemented from scratch, with unit tests.
 
 \- \[x] Heap
 
-\- \[ ] Hash Table
+\- \[x] Hash Table
 
 \- \[ ] Graph
 
