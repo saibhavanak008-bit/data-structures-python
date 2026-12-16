@@ -14,9 +14,9 @@ Core data structures implemented from scratch, with unit tests.
 
 \- \[x] Stack and Queue
 
-\- \[ ] Binary Search Tree
+\- \[x] Binary Search Tree
 
-\- \[ ] Heap
+\- \[x] Heap
 
 \- \[ ] Hash Table
 
